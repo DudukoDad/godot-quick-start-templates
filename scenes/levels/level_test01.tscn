@@ -1,0 +1,19 @@
+[gd_scene load_steps=2 format=3 uid="uid://dsr1jlbc5421b"]
+
+[ext_resource type="PackedScene" uid="uid://ch4kfwph454ph" path="res://scenes/characters/player/player_character.tscn" id="1_wfmv5"]
+
+[node name="LevelTest01" type="Node3D"]
+
+[node name="PlayerCharacter" parent="." instance=ExtResource("1_wfmv5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.26333, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.581555, 0.813507, 0, -0.813507, 0.581555, 0, 7.82961, 0)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.243371, 0)
+use_collision = true
+size = Vector3(100, 0.19, 100)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.18532, -3.71112)

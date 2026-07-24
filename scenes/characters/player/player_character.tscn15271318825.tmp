@@ -1,0 +1,42 @@
+[gd_scene load_steps=6 format=3 uid="uid://ch4kfwph454ph"]
+
+[ext_resource type="Script" uid="uid://c2t15ohrlv6nm" path="res://scripts/character/state_machine/state_machine.gd" id="1_ajk8a"]
+[ext_resource type="Script" uid="uid://cbfi382ceo2h7" path="res://scripts/character/state_machine/idle_state.gd" id="2_xusps"]
+[ext_resource type="Script" uid="uid://fb8lco6v35tp" path="res://scripts/character/state_machine/move_state.gd" id="3_ecrnf"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xusps"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_5508y"]
+
+[node name="PlayerCharacter" type="CharacterBody3D"]
+script = ExtResource("1_ajk8a")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_xusps")
+
+[node name="Visuals" type="Node" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Visuals"]
+mesh = SubResource("CapsuleMesh_5508y")
+script = ExtResource("1_ajk8a")
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.954209, -0.482332)
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+
+[node name="LookRayCast" type="RayCast3D" parent="Head/Camera3D"]
+target_position = Vector3(0, -1, -90)
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("character", "default_state")]
+script = ExtResource("1_ajk8a")
+character = NodePath("..")
+default_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine" node_paths=PackedStringArray("move_state")]
+script = ExtResource("2_xusps")
+move_state = NodePath("../Move")
+
+[node name="Move" type="Node" parent="StateMachine" node_paths=PackedStringArray("idle_state")]
+script = ExtResource("3_ecrnf")
+idle_state = NodePath("../Idle")
