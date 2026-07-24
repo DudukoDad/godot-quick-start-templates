@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dxosms5kc1b72"]
+
+[node name="TempFirstLevel" type="Node" unique_id=1891053811]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=244035442]
+
+[node name="TextEdit" type="TextEdit" parent="CanvasLayer" unique_id=1563456938]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Congrats first level yo"
