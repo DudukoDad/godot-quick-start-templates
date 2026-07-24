@@ -1,19 +1,28 @@
-[gd_scene load_steps=2 format=3 uid="uid://dsr1jlbc5421b"]
+[gd_scene format=3 uid="uid://dsr1jlbc5421b"]
 
 [ext_resource type="PackedScene" uid="uid://ch4kfwph454ph" path="res://scenes/characters/player/player_character.tscn" id="1_wfmv5"]
 
-[node name="LevelTest01" type="Node3D"]
+[node name="LevelTest01" type="Node3D" unique_id=1234277069]
 
-[node name="PlayerCharacter" parent="." instance=ExtResource("1_wfmv5")]
+[node name="PlayerCharacter" parent="." unique_id=386379757 instance=ExtResource("1_wfmv5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.26333, 0)
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1559383000]
 transform = Transform3D(1, 0, 0, 0, 0.581555, 0.813507, 0, -0.813507, 0.581555, 0, 7.82961, 0)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="."]
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1677417165]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.243371, 0)
 use_collision = true
 size = Vector3(100, 0.19, 100)
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="."]
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=307907528]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.18532, -3.71112)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=2071878485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4041305, 1.2477684, -3.71112)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGBox3D3" unique_id=2105078776]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.806238, -0.30029058, -3.71112)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGBox3D3/CSGBox3D2" unique_id=1205833232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.18532, 8.889383)

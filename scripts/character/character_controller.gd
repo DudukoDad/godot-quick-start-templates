@@ -8,6 +8,7 @@ var target_speed: float = 0.0
 @export var SENSITIVITY:float = 0.001
 @onready var camera = $Head/Camera3D
 @onready var head = $Head
+
 func _input(event):
 	if event.is_action_pressed("ui_cancel"):
 		get_tree().quit()
